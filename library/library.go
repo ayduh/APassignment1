@@ -58,3 +58,12 @@ func (l *Library) ReturnBook(id string) error {
 	l.books[id] = b
 	return nil
 }
+
+func (l *Library) ListAvailableBooks() []Book {
+	var available []Book
+	for _, b := range l.books {
+		available = append(available, b)
+
+	}
+	return available
+}
