@@ -36,3 +36,9 @@ func (s Square) Area() float64      { return s.Side * s.Side }
 func (s Square) Perimeter() float64 { return 4 * s.Side }
 
 func (t Triangle) Perimeter() float64 { return t.SideA + t.SideB + t.SideC }
+
+// Area uses Heron's formula.
+func (t Triangle) Area() float64 {
+	s := t.Perimeter() / 2
+	return math.Sqrt(s * (s - t.SideA) * (s - t.SideB) * (s - t.SideC))
+}
