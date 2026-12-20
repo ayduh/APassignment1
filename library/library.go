@@ -59,11 +59,13 @@ func (l *Library) ReturnBook(id string) error {
 	return nil
 }
 
+// ListAvailableBooks returns the books that are not borrowed.
 func (l *Library) ListAvailableBooks() []Book {
 	var available []Book
 	for _, b := range l.books {
-		available = append(available, b)
-
+		if !b.IsBorrowed {
+			available = append(available, b)
+		}
 	}
 	return available
 }
